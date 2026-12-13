@@ -1,74 +1,77 @@
 # Taktbar
 
-Учёт времени по проектам: кнопки проектов в трее, деление времени между параллельными
-проектами, вычет простоя, режим «Без сна» для созвонов и рендеров и проценты за неделю
-для таблицы трудозатрат.
+Project time tracker in your system tray: project toggles, time split across parallel projects,
+idle subtraction, Awake mode for calls and renders, and weekly percentages ready for your timesheet.
 
-Здесь публикуются установщики и обновления. Исходный код пока закрыт.
+This repository hosts installers and updates. The source code is currently private.
 
-| Система | Файл |
+| System | Download |
 | --- | --- |
 | Windows 10/11 | [Taktbar-Windows-setup.exe](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Windows-setup.exe) |
-| macOS 11+ (Apple Silicon и Intel) | [Taktbar-macOS.dmg](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-macOS.dmg) |
-| Fedora, openSUSE | [Taktbar-Linux.rpm](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux.rpm) |
-| Ubuntu, Debian, Mint | [Taktbar-Linux.deb](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux.deb) |
-| Omarchy, Arch и любой другой Linux | [Taktbar-Linux.AppImage](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux.AppImage) |
+| macOS 11+ (Apple Silicon & Intel) | [Taktbar-macOS.dmg](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-macOS.dmg) |
+| Fedora, openSUSE | [x86_64 (.rpm)](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux.rpm) · [ARM64 (.rpm)](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux-arm64.rpm) |
+| Ubuntu, Debian, Mint | [x86_64 (.deb)](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux.deb) · [ARM64 (.deb)](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux-arm64.deb) |
+| Omarchy, Arch, any other Linux | [x86_64 (.AppImage)](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux.AppImage) · [ARM64 (.AppImage)](https://github.com/mytischi/taktbar-releases/releases/latest/download/Taktbar-Linux-arm64.AppImage) |
 
 ## Windows
 
-1. Скачайте и запустите установщик. Права администратора не нужны, программа ставится для текущего пользователя.
-2. Если Windows покажет «Windows защитила ваш компьютер», нажмите «Подробнее» → «Выполнить в любом случае».
-   Установщик пока не подписан сертификатом издателя, поэтому SmartScreen его не узнаёт.
-3. Значок Taktbar появится под стрелкой ^ справа на панели задач. Перетащите его на панель, чтобы видеть, что идёт запись.
+1. Download and run the installer. Administrator privileges are not required — Taktbar installs for the current user.
+2. If Windows shows “Windows protected your PC”, click **More info** → **Run anyway**.
+   The installer is not yet signed with a publisher certificate, so SmartScreen does not recognize it.
+3. The Taktbar icon appears under the `^` arrow on the right side of the taskbar. Drag it onto the taskbar so you can always see when tracking is active.
 
 ## macOS
 
-1. Откройте `Taktbar-macOS.dmg` и перетащите Taktbar в «Программы».
-2. Первый запуск: macOS напишет, что не может проверить разработчика (у Taktbar пока нет
-   сертификата Apple). Закройте окно, откройте Системные настройки → Конфиденциальность и
-   безопасность, внизу нажмите «Всё равно открыть». Или одной командой в Терминале:
+1. Open `Taktbar-macOS.dmg` and drag Taktbar into **Applications**.
+2. First launch: macOS will say it cannot verify the developer (Taktbar does not have an Apple Developer certificate yet).
+   Close the dialog, open **System Settings → Privacy & Security**, and click **Open Anyway** at the bottom. Or run one command in Terminal:
    `xattr -dr com.apple.quarantine /Applications/Taktbar.app`
-3. Taktbar живёт в строке меню вверху справа, в Dock его нет.
+3. Taktbar lives in the top-right menu bar and does not appear in the Dock.
 
 ## Fedora
 
 ```sh
 sudo dnf install ./Taktbar-Linux.rpm
+# or on ARM64:
+sudo dnf install ./Taktbar-Linux-arm64.rpm
 ```
 
-В GNOME (обычная Fedora Workstation) значков в трее нет без расширения. Поставьте его один раз
-и перезайдите в систему:
+GNOME (default Fedora Workstation) does not show tray icons without an extension. Install it once and log out and back in:
 
 ```sh
 sudo dnf install gnome-shell-extension-appindicator
 gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com
 ```
 
-Без расширения Taktbar тоже работает: откройте его из списка приложений, и появится окно.
+Taktbar still works without the extension: open it from the application launcher to show the window.
 
-## Omarchy (Hyprland) и Arch
+## Omarchy (Hyprland) and Arch
+
+Use `Taktbar-Linux.AppImage` on x86_64 or `Taktbar-Linux-arm64.AppImage` on ARM64 (e.g. Apple Silicon):
 
 ```sh
 mkdir -p ~/Applications
-mv ~/Downloads/Taktbar-Linux.AppImage ~/Applications/
-chmod +x ~/Applications/Taktbar-Linux.AppImage
-~/Applications/Taktbar-Linux.AppImage
+mv ~/Downloads/Taktbar-Linux*.AppImage ~/Applications/
+chmod +x ~/Applications/Taktbar-Linux*.AppImage
+~/Applications/Taktbar-Linux*.AppImage
 ```
 
-При первом запуске Taktbar добавит себя в меню приложений (Super+Space) и в автозапуск.
-Значок появится в трее Waybar. Если AppImage не запускается с ошибкой про FUSE: `sudo pacman -S fuse2`.
+On first launch, Taktbar adds itself to the application menu (`Super+Space`) and autostart.
+Its icon appears in the Waybar tray. If the AppImage fails to launch with a FUSE error: `sudo pacman -S fuse2`.
 
 ## Ubuntu, Debian
 
 ```sh
 sudo apt install ./Taktbar-Linux.deb
+# or on ARM64:
+sudo apt install ./Taktbar-Linux-arm64.deb
 ```
 
-## Обновления
+## Updates
 
-Taktbar сам проверяет обновления при запуске и раз в 6 часов. Когда выйдет новая версия,
-на значке настроек появится зелёная точка: Настройки → Обновления → «Обновить и перезапустить».
-Записанное время сохраняется. На Linux для .rpm и .deb система спросит пароль: пакет ставится
-от имени администратора. AppImage обновляется без пароля.
+Taktbar checks for updates on startup and every 6 hours. When a new version is available,
+a green dot appears on the settings icon: **Settings → Updates → Update and restart**.
+Your tracked time is preserved. On Linux, `.rpm` and `.deb` updates prompt for your password
+since packages install system-wide; AppImage updates without a password.
 
-Все версии и список изменений: [Releases](https://github.com/mytischi/taktbar-releases/releases).
+All versions and release notes: [Releases](https://github.com/mytischi/taktbar-releases/releases).
